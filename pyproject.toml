@@ -1,0 +1,22 @@
+[project]
+name = "kaggle-optiver-trading-at-the-close"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "HongmingLiang", email = "hm.liang.dev@outlook.com" }
+]
+requires-python = ">=3.14"
+dependencies = [
+    "ipykernel>=7.4.0",
+    "matplotlib>=3.11.2",
+    "numpy>=2.5.4",
+    "pandas>=3.1.1",
+]
+
+[project.scripts]
+kaggle-optiver-trading-at-the-close = "kaggle_optiver_trading_at_the_close:main"
+
+[build-system]
+requires = ["uv_build>=0.13.6,<0.14.0"]
+build-backend = "uv_build"
