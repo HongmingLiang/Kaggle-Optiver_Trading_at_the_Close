@@ -1,0 +1,18 @@
+{
+  "id": "hominglukas/optiver-env-probe",
+  "title": "Optiver env probe",
+  "code_file": "probe.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "dataset_sources": [],
+  "competition_sources": [
+    "optiver-trading-at-the-close"
+  ],
+  "kernel_sources": [],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:e81148ce8405a2047cf7db685a7f46009dfb9e5f4d417458d75b7ea6d4d37671"
+}
