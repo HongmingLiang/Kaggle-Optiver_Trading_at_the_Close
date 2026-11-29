@@ -14,5 +14,5 @@
   ],
   "kernel_sources": [],
   "model_sources": [],
-  "docker_image": "gcr.io/kaggle-images/python@sha256:e81148ce8405a2047cf7db685a7f46009dfb9e5f4d417458d75b7ea6d4d37671"
+  "docker_image": "gcr.io/kaggle-images/python@sha256:d6c239c710c9732d8a999bd7f81f4f5ff3a4e6c9ddfb331cba95ea5c2968fc1a"
 }

@@ -8,11 +8,20 @@ The default image is Python 3.13, but `optiver2023/*.so` is `cpython-310`, so a 
 `ModuleNotFoundError: No module named 'optiver2023.competition'`. Pin this in `kernel-metadata.json`:
 
 ```json
-"docker_image": "gcr.io/kaggle-images/python@sha256:e81148ce8405a2047cf7db685a7f46009dfb9e5f4d417458d75b7ea6d4d37671"
+"docker_image": "gcr.io/kaggle-images/python@sha256:d6c239c710c9732d8a999bd7f81f4f5ff3a4e6c9ddfb331cba95ea5c2968fc1a"
 ```
 
-The sandbox then becomes Python 3.10.12 / pandas 2.0.3 / numpy 1.23.5, which is what
-`pyproject.toml` pins. Keep the two in sync.
+This digest is tag `v154` (2024-11-26), the **last** image that still ships Python 3.10 —
+`v155` and later moved to Python 3.11+, which cannot import the `.so`. It gives
+Python 3.10.14 / numpy 1.26.4 / pandas 2.2.3 / pyarrow 18.1.0 / polars 1.15.0 /
+lightgbm 4.2.0 / xgboost 2.0.3, which is what `pyproject.toml` pins. Keep the two in sync.
+
+The previous pin (`@sha256:e81148ce…`, tag `v136`, 2023-08-29) also runs Python 3.10 and
+works, but ships polars 0.18.15 and xgboost 1.7.6 — on that image `device=` is silently
+ignored. Measured versions, timings and API details: `docs/sandbox-environment.md`.
+
+Compute on every run (verified on both images): 4 cores, 30 GB cgroup memory limit,
+19.5 GB of `/kaggle/working`, **no GPU** — `enable_gpu` stays `false`, so GBDT only.
 
 ## API facts
 
